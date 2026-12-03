@@ -22,7 +22,7 @@ public class Obstaclebehavior : MonoBehaviour
         //float randomSpeed = Random.Range(minSpeed, maxSpeed);
         // Vector2 randomDirection = Random.insideUnitCircle;
         // rb = GetComponent<Rigidbody2D>();
-        rb.linearVelocityX = -1;
+        rb.linearVelocityX = -3;
 
 
         //PlayerMovement.Player.transform.position;

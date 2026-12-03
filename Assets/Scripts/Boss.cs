@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -35,8 +36,8 @@ public class Boss : MonoBehaviour
     public bool hasAttacked;
     float pingPong = 0f;
     Color lerpedColor = Color.black;
+   // public GameObject damageVisual;
 
-    
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -93,6 +94,7 @@ public class Boss : MonoBehaviour
                 else if (!hasAttacked)
                 {
                     hasAttacked = true;
+                   // damageVisual.SetActive(true);
                     StartCoroutine(AttackPlayer());
                 }
             }
@@ -156,7 +158,9 @@ public class Boss : MonoBehaviour
             hasAttacked = false;
             counter = 0f;
             attackImageAlpha = 0f;
+           // damageVisual.SetActive(true);
             attackCooldown = 3f;
+            //damageVisual.SetActive(false);
             //Invoke(nameof(TurnOffHitbox), 0.5f);
         }
 

@@ -24,8 +24,10 @@ public class PlayerScript : MonoBehaviour
     public Image boardHealth;
     public Sprite[] boardSprites;
     public int healthIndex = 0; // current index in array. ( what ever this equals is going to be the image we display from the sprite array)
-
+    public GameObject damageVisual;
     public float jumpAmount;
+    private bool grounded;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -49,13 +51,13 @@ public class PlayerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-      //  Debug.Log(rb.linearVelocity);
+        //  Debug.Log(rb.linearVelocity);
         if (Input.GetKeyDown(KeyCode.Space))
-       {
+        {
             rb.AddForce(Vector2.up * jumpAmount, ForceMode2D.Impulse);
             Debug.Log("im jumping!!!");
-        
-       }
+
+        }
 
 
 
@@ -111,7 +113,8 @@ public class PlayerScript : MonoBehaviour
             Debug.Log("yoooo");
             boardHealth.sprite = boardSprites[healthIndex];
         }
-        if (health == 0) {
+        if (health == 0)
+        {
             ResetTheGame();
         }
     }
@@ -156,6 +159,20 @@ public class PlayerScript : MonoBehaviour
     {
         health--;
         healthIndex++;
+        StartCoroutine(hitTaken());
+        //if (true)
+        //{
+        //    damageVisual.GetComponent<Renderer>().enabled = true;
+        //    //  PlayerScript.Player.damageVisual.SetActive(true);
+        //}
+        //else if (false)
+        //{
+        //    damageVisual.GetComponent<Renderer>().enabled = false;
+        //    // PlayerScript.Player.damageVisual.SetActive(false);
+        //}
+
+
+
     }
 
 
@@ -163,19 +180,51 @@ public class PlayerScript : MonoBehaviour
     void OnCollisionEnter(Collision col)
     {
         //  col.gameObject.GetComponent<PlayerScript>().TakeDamage(5);
-
-        Debug.Log("-5");
+        // Debug.Log("-5");
+        // if (col.gameObject.CompareTag("Ground"))
+        // {
+        //     grounded = true;
+        //}
     }
 
- 
+
 
 
 
 
     private void ResetTheGame()
-{
-    SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-}
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    private IEnumerator hitTaken()
+    {
+        while (true)
+        {
+
+            //Do something
+            // Swinged= false;
+
+            // Debug.Log ("not working");
+            // attackImageAlpha =+ 0.10;w
 
 
+            if (Boss.Enemy.hasAttacked)
+            {
+
+
+                yield return damageVisual.GetComponent<Renderer>().enabled = true;
+                yield return new WaitForSecondsRealtime(0.2f);
+                yield return damageVisual.GetComponent<Renderer>().enabled = false;
+            }
+          //  else
+          //  {
+                //yield return new WaitForSecondsRealtime(0.5f);
+
+           //     yield return damageVisual.GetComponent<Renderer>().enabled = false;
+           // }
+
+        }
+    }
 }
+        
+        

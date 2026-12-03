@@ -30,7 +30,7 @@ public class PlayerHitboxVisual : MonoBehaviour
         // Swinged= false;
         
         // Debug.Log ("not working");
-        // attackImageAlpha =+ 0.10;
+        // attackImageAlpha =+ 0.10;w
 
        
        if (Input.GetKeyDown(KeyCode.E) && PlayerScript.Player.canAttack){
