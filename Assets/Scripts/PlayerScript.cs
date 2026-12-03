@@ -159,7 +159,9 @@ public class PlayerScript : MonoBehaviour
     {
         health--;
         healthIndex++;
-        StartCoroutine(hitTaken());
+         StartCoroutine(gameObject.GetComponent<VisualDamage>().PlayerWasHit());
+        Debug.Log("ow");
+       // damageVisual.SetActive(false);
         //if (true)
         //{
         //    damageVisual.GetComponent<Renderer>().enabled = true;
@@ -196,10 +198,9 @@ public class PlayerScript : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-    private IEnumerator hitTaken()
-    {
-        while (true)
-        {
+   // private IEnumerator hitTaken()
+   // {
+      
 
             //Do something
             // Swinged= false;
@@ -208,23 +209,30 @@ public class PlayerScript : MonoBehaviour
             // attackImageAlpha =+ 0.10;w
 
 
-            if (Boss.Enemy.hasAttacked)
-            {
+        //    if(damageVisual.activeInHierarchy) damageVisual.SetActive(false);
+        
+        //{
+        //    Debug.Log("boss hit me ");
 
+        //   // yield return PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
+        //   // yield return (damageVisual.activeInHierarchy) damageVisual.SetActive(false);
+        //    yield return new WaitForSecondsRealtime(0.2f);
+        //      //damageVisual.GetComponent<Renderer>().enabled = true;
+        //      damageVisual.SetActive(true);
+        //    yield return new WaitForSecondsRealtime (0.2f);
+        //    // damageVisual.GetComponent<Renderer>().enabled = false;
+        //    damageVisual.SetActive(false);
 
-                yield return damageVisual.GetComponent<Renderer>().enabled = true;
-                yield return new WaitForSecondsRealtime(0.2f);
-                yield return damageVisual.GetComponent<Renderer>().enabled = false;
-            }
-          //  else
-          //  {
+        //}
+           // else
+           // {
                 //yield return new WaitForSecondsRealtime(0.5f);
 
-           //     yield return damageVisual.GetComponent<Renderer>().enabled = false;
-           // }
+            //  yield return PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
+            //}
 
-        }
-    }
+      //  }
+    
 }
         
         

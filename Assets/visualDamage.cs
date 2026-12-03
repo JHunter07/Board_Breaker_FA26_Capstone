@@ -5,10 +5,10 @@ using UnityEngine.Rendering;
 using System;
 
 
-public class visualDamage : MonoBehaviour
+public class VisualDamage : MonoBehaviour
 {
 
-    public GameObject damageVisual;
+   // public GameObject damageVisual;
     public GameObject player;
     
 
@@ -17,28 +17,42 @@ public class visualDamage : MonoBehaviour
     {
         player = PlayerScript.Player.transform.gameObject;
 
-        StartCoroutine(ThisCoroutine());
-        gameObject.GetComponent<Renderer>().enabled = false;
+      //  StartCoroutine(ThisCoroutine());
+       // PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Boss.Enemy.hasAttacked)
-            
-        {
-            gameObject.GetComponent<Renderer>().enabled = true;
-        }
-        else
-        {
-            gameObject.GetComponent<Renderer>().enabled = false;
-        }
+        //  if (Boss.Enemy.hasAttacked)
+
+        // {
+        // gameObject.GetComponent<Renderer>().enabled = true;
+        // }
+        // else
+        //  {
+        //    gameObject.GetComponent<Renderer>().enabled = false;
+        // }
+      //  StartCoroutine(ThisCoroutine());
     }
-    private IEnumerator ThisCoroutine()
+    //public void playerHit() {
+    //if (Boss.Enemy.hasAttacked == true)
+    //    {
+    //        gameObject.GetComponent<Renderer>().enabled = true;
+    //    }
+    //    else
+    //    {
+    //        gameObject.GetComponent<Renderer>().enabled = false;
+
+
+
+    //    }
+
+    public IEnumerator PlayerWasHit()
     {    
           
-        while (true)
-        {
+       // while (true)
+       // {
             
             //Do something
             // Swinged= false;
@@ -46,26 +60,24 @@ public class visualDamage : MonoBehaviour
             // Debug.Log ("not working");
             // attackImageAlpha =+ 0.10;w
 
-
-            if (Boss.Enemy.hasAttacked)
-            {
+           
 
                 
-                // yield return //visualDamage.SetActive(true);
+                // gameObject.SetActive(true);
                 yield return new WaitForSecondsRealtime(0.2f);
-                yield return gameObject.GetComponent<Renderer>().enabled = true;
+                yield return gameObject.GetComponent<Renderer>().enabled = false;
                 
-                gameObject.SetActive(true);
+                //gameObject.SetActive(true);
                 //fsdadsa
                 
-            }
-            else
-            {
-                //yield return new WaitForSecondsRealtime(0.5f);
+           // }
+           // else
+            //{
+                yield return new WaitForSecondsRealtime(0.1f);
 
-                yield return gameObject.GetComponent<Renderer>().enabled = false;
-                gameObject.SetActive(false);
-            }
+                yield return gameObject.GetComponent<Renderer>().enabled = true;
+               // gameObject.SetActive(false);
+           // }
             //   attackImageAlpha = 0;
             //  StartCoroutine(StartingCororutine());
 
@@ -75,6 +87,6 @@ public class visualDamage : MonoBehaviour
             // Debug.Log ("working");
             //Sthm sthm new Stuff
 
-        }
+       // }
     }
 }
