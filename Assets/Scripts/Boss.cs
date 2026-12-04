@@ -135,7 +135,7 @@ public class Boss : MonoBehaviour
     }
     public void TakeDamage(int amt)
     {
-      //  health -= amt;
+       health -= amt; // allows the boss to take damage from the the player attack 
     }
 
     void OnTriggerExit2D(Collider2D collider)

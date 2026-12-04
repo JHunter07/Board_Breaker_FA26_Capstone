@@ -10,8 +10,8 @@ public class VisualDamage : MonoBehaviour
 
    // public GameObject damageVisual;
     public GameObject player;
-    
 
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,44 +49,53 @@ public class VisualDamage : MonoBehaviour
     //    }
 
     public IEnumerator PlayerWasHit()
-    {    
+    {
+
+        // while (true)
+        // {
+
+        //Do something
+        // Swinged= false;
+
+        // Debug.Log ("not working");
+        // attackImageAlpha =+ 0.10;w
+        PlayerScript.Player.canTakeDamage = false;
           
-       // while (true)
-       // {
-            
-            //Do something
-            // Swinged= false;
 
-            // Debug.Log ("not working");
-            // attackImageAlpha =+ 0.10;w
 
-           
-
-                
-                // gameObject.SetActive(true);
-                yield return new WaitForSecondsRealtime(0.2f);
+        // gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(0.2f);
                 yield return gameObject.GetComponent<Renderer>().enabled = false;
-                
+        //gameObject.GetComponent<PlayerScript>().KnockBack();
+
                 //gameObject.SetActive(true);
                 //fsdadsa
-                
-           // }
-           // else
-            //{
+
+        // }
+        // else
+        //{
                 yield return new WaitForSecondsRealtime(0.1f);
 
                 yield return gameObject.GetComponent<Renderer>().enabled = true;
-               // gameObject.SetActive(false);
-           // }
-            //   attackImageAlpha = 0;
-            //  StartCoroutine(StartingCororutine());
 
-            // gameObject DangerZone;
-            // Swinged = true;
+           gameObject.GetComponent<PlayerScript>().hitToSlowdown();
+              yield return new WaitForSecondsRealtime (5f);
+              gameObject. GetComponent<PlayerScript>().RestoreSpeed ();
+        PlayerScript.Player.canTakeDamage = true;
 
-            // Debug.Log ("working");
-            //Sthm sthm new Stuff
 
-       // }
+        // gameObject.SetActive(false);
+        // }
+        //   attackImageAlpha = 0;
+        //  StartCoroutine(StartingCororutine());
+
+        // gameObject DangerZone;
+        // Swinged = true;
+
+        // Debug.Log ("working");
+        //Sthm sthm new Stuff
+
+        // }
     }
+
 }

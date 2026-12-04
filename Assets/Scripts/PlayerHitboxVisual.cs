@@ -20,7 +20,15 @@ public class PlayerHitboxVisual : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        //if (PlayerScript.Player.health<=0)
+        //{
+        //    PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = true;
+        //}
+        //else
+        //{
+        //    PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
+        //}
+
     }
      private IEnumerator SomeCoroutine()
     {
@@ -37,7 +45,7 @@ public class PlayerHitboxVisual : MonoBehaviour
         
        
         yield return gameObject.GetComponent<Renderer>().enabled = true;
-yield return new WaitForSecondsRealtime(0.2f);
+               yield return new WaitForSecondsRealtime(0.2f);
        } else{
       //yield return new WaitForSecondsRealtime(0.5f);
 

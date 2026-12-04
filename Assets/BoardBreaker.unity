@@ -340,7 +340,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &314412886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -680,6 +680,7 @@ MonoBehaviour:
   Speed: 7
   canAttack: 0
   nearbyEnemy: {fileID: 0}
+  Push: 0
   health: 3
   boardHealth: {fileID: 1345725854}
   boardSprites:
@@ -688,8 +689,8 @@ MonoBehaviour:
   - {fileID: 532685305876609666, guid: ff0d46acca9baac41a2470cde4f61c1b, type: 3}
   - {fileID: -4043702879993870222, guid: 4ca56b7201224ad448864789dc205a5b, type: 3}
   healthIndex: 0
-  damageVisual: {fileID: 0}
   jumpAmount: 500
+  canTakeDamage: 1
 --- !u!61 &345552653
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1285,7 +1286,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &580257093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1887,7 +1888,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1034158099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2100,7 +2101,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1282157070
 SpriteRenderer:
   serializedVersion: 3
@@ -2282,7 +2283,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1288682372
 SpriteRenderer:
   serializedVersion: 3
@@ -2879,7 +2880,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1857796575
 SpriteRenderer:
   serializedVersion: 3

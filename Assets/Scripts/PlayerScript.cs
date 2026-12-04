@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
+using JetBrains.Annotations;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -18,15 +19,18 @@ public class PlayerScript : MonoBehaviour
     Vector2 move;
     public bool canAttack; // Allows player to attack nearby enemies
     public GameObject nearbyEnemy; // Empty gameobject that will store nearby enemy upon collision (with trigger collider)
-
+    public bool Push;
     public int health = 3;
 
     public Image boardHealth;
     public Sprite[] boardSprites;
     public int healthIndex = 0; // current index in array. ( what ever this equals is going to be the image we display from the sprite array)
-    public GameObject damageVisual;
+    //public GameObject damageVisual;
     public float jumpAmount;
     private bool grounded;
+    public bool canTakeDamage = true;
+    Color lerpedColor = Color.white;
+    SpriteRenderer spriteRenderer;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -40,12 +44,24 @@ public class PlayerScript : MonoBehaviour
     {
         moveInput = InputSystem.actions.FindAction("Move");
         rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
     }
 
     void FixedUpdate()
     {
         rb.linearVelocity = move * Speed;
+       
+        if (Push == true) { // Push is the public bool that allows the player to get pushed back when they take damage.
+
+            // Vector2 newposition = new Vector2(-7f,0f);
+            Debug.Log("AHHHHHHH");
+            Push = false;
+            rb.AddForce(Vector2.left, ForceMode2D.Impulse);
+            rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, 100f);
+            Debug.Log(rb.linearVelocity);
+            // PlayerScript.Player.transform.position = newposition;
+        }
     }
 
     // Update is called once per frame
@@ -60,10 +76,19 @@ public class PlayerScript : MonoBehaviour
         }
 
 
+        if (!canTakeDamage)
+        {
+            lerpedColor = Color.Lerp(Color.white, Color.red, Mathf.PingPong(Time.time * 5f, 1));
+            spriteRenderer.color = lerpedColor;
+
+        }
+        else if(spriteRenderer.color != Color.white)
+        {
+            spriteRenderer.color = Color.white;
+        }
 
 
-
-        if (Input.GetKeyDown(KeyCode.T))
+            if (Input.GetKeyDown(KeyCode.T))
         {
             ResetTheGame();
         }
@@ -157,11 +182,15 @@ public class PlayerScript : MonoBehaviour
 
     public void TakeDamage()
     {
+        if (!canTakeDamage) return;
         health--;
         healthIndex++;
-         StartCoroutine(gameObject.GetComponent<VisualDamage>().PlayerWasHit());
+        StartCoroutine(gameObject.GetComponent<VisualDamage>().PlayerWasHit());
+        StartCoroutine(Knockback());
         Debug.Log("ow");
-       // damageVisual.SetActive(false);
+        // hitToSlowdown();
+
+        // damageVisual.SetActive(false);
         //if (true)
         //{
         //    damageVisual.GetComponent<Renderer>().enabled = true;
@@ -177,6 +206,33 @@ public class PlayerScript : MonoBehaviour
 
     }
 
+    public void hitToSlowdown()
+    {
+        Speed = 3f;
+        //Speed++;
+
+        // if (PlayerScript.Player.Speed >= 3f)
+       // {
+       //     Time.timeScale = 10f;
+       //     Speed += 7f;
+       // }
+    }
+
+    public void RestoreSpeed()
+    {
+        Speed = 7f;
+
+
+
+    }
+
+    //public void KnockBack()
+    //{
+    //    Vector2 direction = (transform.position - Boss.Enemy.transform.position).normalized;
+    //    Boss.Enemy.GetComponent<Rigidbody2D>().AddForce(direction * 5f, ForceMode2D.Impulse);
+    //    //k.o?
+    //}
+
 
 
     void OnCollisionEnter(Collision col)
@@ -187,10 +243,10 @@ public class PlayerScript : MonoBehaviour
         // {
         //     grounded = true;
         //}
+        //w
     }
 
-
-
+   
 
 
 
@@ -198,41 +254,49 @@ public class PlayerScript : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-   // private IEnumerator hitTaken()
-   // {
-      
-
-            //Do something
-            // Swinged= false;
-
-            // Debug.Log ("not working");
-            // attackImageAlpha =+ 0.10;w
 
 
-        //    if(damageVisual.activeInHierarchy) damageVisual.SetActive(false);
-        
-        //{
-        //    Debug.Log("boss hit me ");
 
-        //   // yield return PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
-        //   // yield return (damageVisual.activeInHierarchy) damageVisual.SetActive(false);
-        //    yield return new WaitForSecondsRealtime(0.2f);
-        //      //damageVisual.GetComponent<Renderer>().enabled = true;
-        //      damageVisual.SetActive(true);
-        //    yield return new WaitForSecondsRealtime (0.2f);
-        //    // damageVisual.GetComponent<Renderer>().enabled = false;
-        //    damageVisual.SetActive(false);
+    //  private IEnumerator hitTaken()
+    // {
 
-        //}
-           // else
-           // {
-                //yield return new WaitForSecondsRealtime(0.5f);
 
-            //  yield return PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
-            //}
+    //Do something
+    // Swinged= false;
 
-      //  }
-    
+    // Debug.Log ("not working");
+    // attackImageAlpha =+ 0.10;w
+
+
+    //    if(damageVisual.activeInHierarchy) damageVisual.SetActive(false);
+
+    //{
+    //    Debug.Log("boss hit me ");
+
+    //   // yield return PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
+    //   // yield return (damageVisual.activeInHierarchy) damageVisual.SetActive(false);
+    //    yield return new WaitForSecondsRealtime(0.2f);
+    //      //damageVisual.GetComponent<Renderer>().enabled = true;
+    //      damageVisual.SetActive(true);
+    //    yield return new WaitForSecondsRealtime (0.2f);
+    //    // damageVisual.GetComponent<Renderer>().enabled = false;
+    //    damageVisual.SetActive(false);
+
+    //}
+    // else
+    // {
+    //yield return new WaitForSecondsRealtime(0.5f);
+
+    //  yield return PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
+    //}
+
+    //   }
+    IEnumerator Knockback()
+    {
+        Push = true;
+        yield return new WaitForSecondsRealtime(0.3f);
+        Push = false;
+    }
 }
         
         
