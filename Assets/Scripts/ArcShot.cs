@@ -21,6 +21,7 @@ public class ArcShot : MonoBehaviour
    public Transform trashPos;
    private float timer;
 
+    // This Projectile is supposed to be like a bombardment it will arc until it falls on the ground
     public enum BulletType
     {
         Normal,

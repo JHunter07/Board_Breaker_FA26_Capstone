@@ -11,14 +11,16 @@ public class VisualDamage : MonoBehaviour
    // public GameObject damageVisual;
     public GameObject player;
 
-    
+    public AudioSource audioSource;
+    public AudioClip SlowdownSound;
+    public float volume = 0.5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = PlayerScript.Player.transform.gameObject;
-
-      //  StartCoroutine(ThisCoroutine());
-       // PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
+       
+        //  StartCoroutine(ThisCoroutine());
+        // PlayerScript.Player.damageVisual.GetComponent<Renderer>().enabled = false;
     }
 
     // Update is called once per frame
@@ -60,26 +62,28 @@ public class VisualDamage : MonoBehaviour
         // Debug.Log ("not working");
         // attackImageAlpha =+ 0.10;w
         PlayerScript.Player.canTakeDamage = false;
-          
 
 
+        audioSource.PlayOneShot(SlowdownSound, volume);
         // gameObject.SetActive(true);
-        yield return new WaitForSecondsRealtime(0.2f);
+        yield return new WaitForSecondsRealtime(0.1f);
+
                 yield return gameObject.GetComponent<Renderer>().enabled = false;
-        //gameObject.GetComponent<PlayerScript>().KnockBack();
+       // AudioSource.PlayClipAtPoint(SlowdownSound, volume);
+                //gameObject.GetComponent<PlayerScript>().KnockBack();
 
                 //gameObject.SetActive(true);
                 //fsdadsa
 
-        // }
-        // else
-        //{
+                // }
+                // else
+                //{
                 yield return new WaitForSecondsRealtime(0.1f);
 
                 yield return gameObject.GetComponent<Renderer>().enabled = true;
-
-           gameObject.GetComponent<PlayerScript>().hitToSlowdown();
-              yield return new WaitForSecondsRealtime (5f);
+        
+        gameObject.GetComponent<PlayerScript>().hitToSlowdown();
+              yield return new WaitForSecondsRealtime (3f);
               gameObject. GetComponent<PlayerScript>().RestoreSpeed ();
         PlayerScript.Player.canTakeDamage = true;
 

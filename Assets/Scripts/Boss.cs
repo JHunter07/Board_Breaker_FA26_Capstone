@@ -30,15 +30,18 @@ public class Boss : MonoBehaviour
 
     public float attackCooldown = 10f;
    public  Color color = Color.red;
-    public Image attackIcon;
+    //public Image attackIcon;
     float attackImageAlpha = 0f;
     float counter = 0f;
     public bool hasAttacked;
+    public bool bossGotHit;
     float pingPong = 0f;
     Color lerpedColor = Color.black;
-   // public GameObject damageVisual;
+    // public GameObject damageVisual;
+    Color DaColor = Color.white;
 
-
+    public GameObject Win;
+    SpriteRenderer spriteRend;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -52,8 +55,9 @@ public class Boss : MonoBehaviour
         // moveInput = InputSystem.actions.FindAction("Move");
         rb = GetComponent<Rigidbody2D>();
         theRB = GetComponent<Rigidbody2D>();
+        spriteRend = GetComponent<SpriteRenderer>();
         initialPosition = transform.position;
-        attackIcon.color = color;
+       // attackIcon.color = color;
     }
 
     void FixedUpdate()
@@ -69,7 +73,7 @@ public class Boss : MonoBehaviour
         //GetComponent<SpriteRenderer>().color = lerpedColor;
 
 
-        attackIcon.color = color;
+       // attackIcon.color = color;
         color.a = attackImageAlpha;
 
         //attackCooldown -= Time.deltaTime;
@@ -98,6 +102,10 @@ public class Boss : MonoBehaviour
                     StartCoroutine(AttackPlayer());
                 }
             }
+            if (Boss.Enemy.health == 0)
+            {
+                Win.gameObject.SetActive(true);
+            }
         }
   
 
@@ -105,6 +113,17 @@ public class Boss : MonoBehaviour
         {
             counter++;
             attackImageAlpha = Mathf.Sin(counter * 0.03f);
+        }
+
+        if (!bossGotHit)
+        {
+            DaColor = Color.Lerp(Color.black, Color.red, Mathf.PingPong(Time.time * 5f, 1));
+            spriteRend.color = DaColor;
+
+        }
+        else if (spriteRend.color != Color.black)
+        {
+            spriteRend.color = Color.black;
         }
 
 
@@ -136,6 +155,7 @@ public class Boss : MonoBehaviour
     public void TakeDamage(int amt)
     {
        health -= amt; // allows the boss to take damage from the the player attack 
+        if (!bossGotHit) return;
     }
 
     void OnTriggerExit2D(Collider2D collider)

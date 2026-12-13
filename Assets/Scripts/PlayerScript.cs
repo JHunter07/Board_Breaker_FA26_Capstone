@@ -1,11 +1,13 @@
-using UnityEngine;
-using System.Collections;
-using UnityEngine.InputSystem;
-using System.Collections.Generic;
-using UnityEngine.UI;
-using UnityEngine.SceneManagement;
-using Unity.VisualScripting;
 using JetBrains.Annotations;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -31,6 +33,13 @@ public class PlayerScript : MonoBehaviour
     public bool canTakeDamage = true;
     Color lerpedColor = Color.white;
     SpriteRenderer spriteRenderer;
+   public AudioSource audioSource;
+
+    public AudioClip SlowdownSound;
+    public float volume = 3.0f;
+
+    Animator animator;
+    int kickflipAnimation; 
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -45,12 +54,15 @@ public class PlayerScript : MonoBehaviour
         moveInput = InputSystem.actions.FindAction("Move");
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-
+        animator = GetComponent<Animator>();
+       // kickflipAnimation = Animator.StringToHash("Kickflip");
     }
 
     void FixedUpdate()
     {
         rb.linearVelocity = move * Speed;
+
+        //Debug.Log(Push);
        
         if (Push == true) { // Push is the public bool that allows the player to get pushed back when they take damage.
 
@@ -58,7 +70,7 @@ public class PlayerScript : MonoBehaviour
             Debug.Log("AHHHHHHH");
             Push = false;
             rb.AddForce(Vector2.left, ForceMode2D.Impulse);
-            rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, 100f);
+            rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, 250f);
             Debug.Log(rb.linearVelocity);
             // PlayerScript.Player.transform.position = newposition;
         }
@@ -67,13 +79,15 @@ public class PlayerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //bool kickflip = animator.GetBool("isKickflipping");
+        // bool kickflipPressed = Input.GetKeyDown(KeyCode.E);
         //  Debug.Log(rb.linearVelocity);
-        if (Input.GetKeyDown(KeyCode.Space))
+      /*  if (Input.GetKeyDown(KeyCode.Space))
         {
             rb.AddForce(Vector2.up * jumpAmount, ForceMode2D.Impulse);
             Debug.Log("im jumping!!!");
 
-        }
+        }*/
 
 
         if (!canTakeDamage)
@@ -97,6 +111,8 @@ public class PlayerScript : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.E) && canAttack)
         {
+           // animator.SetBool("isKickflipping", true);
+           animator.SetTrigger("hasKickFlipped");
             // Upon attacking, destroy nearbyEnemy if there is currently a reference to it 
             if (nearbyEnemy != null)
             {
@@ -185,8 +201,10 @@ public class PlayerScript : MonoBehaviour
         if (!canTakeDamage) return;
         health--;
         healthIndex++;
+        //audioSource.PlayOneShot(SlowdownSound, volume);
         StartCoroutine(gameObject.GetComponent<VisualDamage>().PlayerWasHit());
-        StartCoroutine(Knockback());
+        Push = true;
+        //StartCoroutine(Knockback());
         Debug.Log("ow");
         // hitToSlowdown();
 
@@ -293,7 +311,9 @@ public class PlayerScript : MonoBehaviour
     //   }
     IEnumerator Knockback()
     {
+        Debug.Log("SADFDSAFDSF");
         Push = true;
+        audioSource.PlayOneShot(SlowdownSound, volume);
         yield return new WaitForSecondsRealtime(0.3f);
         Push = false;
     }
