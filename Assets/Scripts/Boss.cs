@@ -42,6 +42,7 @@ public class Boss : MonoBehaviour
 
     public GameObject Win;
     SpriteRenderer spriteRend;
+    Animator animator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -52,10 +53,12 @@ public class Boss : MonoBehaviour
     }
     void Start()
     {
+       
         // moveInput = InputSystem.actions.FindAction("Move");
         rb = GetComponent<Rigidbody2D>();
         theRB = GetComponent<Rigidbody2D>();
         spriteRend = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
         initialPosition = transform.position;
        // attackIcon.color = color;
     }
@@ -72,8 +75,8 @@ public class Boss : MonoBehaviour
         //lerpedColor = Color.Lerp(Color.black, Color.white, Mathf.PingPong(pingPong, 1));
         //GetComponent<SpriteRenderer>().color = lerpedColor;
 
-
-       // attackIcon.color = color;
+        animator.SetTrigger("isIdle");
+        // attackIcon.color = color;
         color.a = attackImageAlpha;
 
         //attackCooldown -= Time.deltaTime;
@@ -117,13 +120,13 @@ public class Boss : MonoBehaviour
 
         if (!bossGotHit)
         {
-            DaColor = Color.Lerp(Color.black, Color.red, Mathf.PingPong(Time.time * 5f, 1));
-            spriteRend.color = DaColor;
+           // DaColor = Color.Lerp(Color.black, Color.red, Mathf.PingPong(Time.time * 5f, 1));
+           // spriteRend.color = DaColor;
 
         }
         else if (spriteRend.color != Color.black)
         {
-            spriteRend.color = Color.black;
+            //spriteRend.color = Color.black;
         }
 
 
@@ -169,20 +172,21 @@ public class Boss : MonoBehaviour
 
     IEnumerator AttackPlayer()//Coroutine
     {
-        while (true)
-        {
+        //while (true)
+       // {
             Debug.Log("START THE ATTACK");
             yield return new WaitForSeconds(3);
             Debug.Log("THREE SECONDS HAVE PASSED");
             bossMelee.SetActive(true);
+           animator.SetTrigger("HasAttacked");
             hasAttacked = false;
             counter = 0f;
             attackImageAlpha = 0f;
            // damageVisual.SetActive(true);
             attackCooldown = 3f;
             //damageVisual.SetActive(false);
-            //Invoke(nameof(TurnOffHitbox), 0.5f);
-        }
+            Invoke(nameof(TurnOffHitbox), 0.5f);
+      //  }
 
 
     }
