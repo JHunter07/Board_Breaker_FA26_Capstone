@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-
+using UnityEngine.SceneManagement;
 public class Boss : MonoBehaviour
 {
     //again
@@ -107,7 +107,8 @@ public class Boss : MonoBehaviour
             }
             if (Boss.Enemy.health == 0)
             {
-                Win.gameObject.SetActive(true);
+               
+                //Win.gameObject.SetActive(true);
             }
         }
   
@@ -194,6 +195,11 @@ public class Boss : MonoBehaviour
     void TurnOffHitbox()
     {
         if (bossMelee.activeInHierarchy) bossMelee.SetActive(false);
+    }
+     void GameOver()
+     {
+    //LoadScene.
+    SceneManager.LoadSceneAsync(3);
     }
 
     //void DamageTaken()

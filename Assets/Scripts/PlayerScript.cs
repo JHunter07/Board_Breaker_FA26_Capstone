@@ -36,6 +36,7 @@ public class PlayerScript : MonoBehaviour
    public AudioSource audioSource;
 
     public AudioClip SlowdownSound;
+    public AudioClip SoundForKickflip;
     public float volume = 3.0f;
 
     Animator animator;
@@ -113,6 +114,7 @@ public class PlayerScript : MonoBehaviour
         {
            // animator.SetBool("isKickflipping", true);
            animator.SetTrigger("hasKickFlipped");
+            audioSource.PlayOneShot(SoundForKickflip, volume);
             // Upon attacking, destroy nearbyEnemy if there is currently a reference to it 
             if (nearbyEnemy != null)
             {
@@ -156,7 +158,8 @@ public class PlayerScript : MonoBehaviour
         }
         if (health == 0)
         {
-            ResetTheGame();
+            SceneManager.LoadSceneAsync(3);
+            // ResetTheGame();
         }
     }
 
