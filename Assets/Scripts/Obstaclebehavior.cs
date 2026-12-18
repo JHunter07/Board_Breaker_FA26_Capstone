@@ -1,6 +1,5 @@
-using UnityEditor.Experimental.GraphView;
+
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 public class Obstaclebehavior : MonoBehaviour
 {

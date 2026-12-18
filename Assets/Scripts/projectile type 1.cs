@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
+
 using Unity.Mathematics;
 public class projectiletype1 : MonoBehaviour
 {
