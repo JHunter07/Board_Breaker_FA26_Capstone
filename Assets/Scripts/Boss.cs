@@ -29,7 +29,7 @@ public class Boss : MonoBehaviour
     float time;
 
     public float attackCooldown = 10f;
-   public  Color color = Color.red;
+    public Color color = Color.red;
     //public Image attackIcon;
     float attackImageAlpha = 0f;
     float counter = 0f;
@@ -53,14 +53,14 @@ public class Boss : MonoBehaviour
     }
     void Start()
     {
-       
+
         // moveInput = InputSystem.actions.FindAction("Move");
         rb = GetComponent<Rigidbody2D>();
         theRB = GetComponent<Rigidbody2D>();
         spriteRend = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         initialPosition = transform.position;
-       // attackIcon.color = color;
+        // attackIcon.color = color;
     }
 
     void FixedUpdate()
@@ -92,28 +92,28 @@ public class Boss : MonoBehaviour
         if (canAttack)
         {
             //Debug.Log("WHERE AM I");
-            if(nearbyPlayer != null)
+            if (nearbyPlayer != null)
             {
-                if(attackCooldown > 0f)
+                if (attackCooldown > 0f)
                 {
                     attackCooldown -= Time.deltaTime;
                 }
                 else if (!hasAttacked)
                 {
                     hasAttacked = true;
-                   // damageVisual.SetActive(true);
+                    // damageVisual.SetActive(true);
                     StartCoroutine(AttackPlayer());
                 }
             }
             if (Boss.Enemy.health == 0)
             {
-               
+
                 //Win.gameObject.SetActive(true);
             }
         }
-  
 
-        if(hasAttacked)
+
+        if (hasAttacked)
         {
             counter++;
             attackImageAlpha = Mathf.Sin(counter * 0.03f);
@@ -121,8 +121,8 @@ public class Boss : MonoBehaviour
 
         if (!bossGotHit)
         {
-           // DaColor = Color.Lerp(Color.black, Color.red, Mathf.PingPong(Time.time * 5f, 1));
-           // spriteRend.color = DaColor;
+            // DaColor = Color.Lerp(Color.black, Color.red, Mathf.PingPong(Time.time * 5f, 1));
+            // spriteRend.color = DaColor;
 
         }
         else if (spriteRend.color != Color.black)
@@ -158,7 +158,7 @@ public class Boss : MonoBehaviour
     }
     public void TakeDamage(int amt)
     {
-       health -= amt; // allows the boss to take damage from the the player attack 
+        health -= amt; // allows the boss to take damage from the the player attack 
         if (!bossGotHit) return;
     }
 
@@ -174,20 +174,20 @@ public class Boss : MonoBehaviour
     IEnumerator AttackPlayer()//Coroutine
     {
         //while (true)
-       // {
-            Debug.Log("START THE ATTACK");
-            yield return new WaitForSeconds(3);
-            Debug.Log("THREE SECONDS HAVE PASSED");
-            bossMelee.SetActive(true);
-           animator.SetTrigger("HasAttacked");
-            hasAttacked = false;
-            counter = 0f;
-            attackImageAlpha = 0f;
-           // damageVisual.SetActive(true);
-            attackCooldown = 3f;
-            //damageVisual.SetActive(false);
-            Invoke(nameof(TurnOffHitbox), 0.5f);
-      //  }
+        // {
+        Debug.Log("START THE ATTACK");
+        yield return new WaitForSeconds(3);
+        Debug.Log("THREE SECONDS HAVE PASSED");
+        bossMelee.SetActive(true);
+        animator.SetTrigger("HasAttacked");
+        hasAttacked = false;
+        counter = 0f;
+        attackImageAlpha = 0f;
+        // damageVisual.SetActive(true);
+        attackCooldown = 3f;
+        //damageVisual.SetActive(false);
+        Invoke(nameof(TurnOffHitbox), 0.5f);
+        //  }
 
 
     }
@@ -196,11 +196,20 @@ public class Boss : MonoBehaviour
     {
         if (bossMelee.activeInHierarchy) bossMelee.SetActive(false);
     }
-     void GameOver()
-     {
-    //LoadScene.
-    SceneManager.LoadSceneAsync(3);
+    void GameOver()
+    {
+        //LoadScene.
+        SceneManager.LoadSceneAsync(3);
     }
+
+    void YouWin()
+    {
+        //LoadScene.
+        SceneManager.LoadSceneAsync(2);
+    }
+
+
+
 
     //void DamageTaken()
     //{
@@ -221,12 +230,12 @@ public class Boss : MonoBehaviour
 
     //        //reset boss color (black)
     //        Debug.Log("SHOOT");
-      //  }
-    
-    
-  //  public void ResetAttack()
-//{
-        //time = 10;
-   // }
+    //  }
+
+
+    //  public void ResetAttack()
+    //{
+    //time = 10;
+    // }
 
 }

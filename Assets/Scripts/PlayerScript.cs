@@ -125,6 +125,10 @@ public class PlayerScript : MonoBehaviour
                 else
                 {
                     Destroy(nearbyEnemy);
+
+                    IWin();
+
+
                 }
             }
             else
@@ -267,13 +271,24 @@ public class PlayerScript : MonoBehaviour
         //w
     }
 
-   
 
+    void YouWin()
+    {
+        //LoadScene.
+        SceneManager.LoadSceneAsync(2);
+
+    }
 
 
     private void ResetTheGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    void IWin()
+    {
+        
+        SceneManager.LoadSceneAsync(2);
     }
 
 

@@ -5,16 +5,16 @@ using UnityEngine;
 public class SplitShot : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private Transform Player;
-    private float moveSpeed;
+    private Transform boss;
+    private float moveSpeed = 1;
 
     private float distanceToTargetToDestroyProjectile = 1f;
 
     private void Update()
-    { Vector3 moveDirnormalized = (Player.position - transform.position).normalized;
+    { Vector3 moveDirnormalized = (PlayerScript.Player.transform.position - transform.position).normalized;
         transform.position += moveDirnormalized * moveSpeed * Time.deltaTime;
 
-        if (Vector3.Distance(transform.position, Player.position) < distanceToTargetToDestroyProjectile)
+        if (Vector3.Distance(transform.position, transform.position) < distanceToTargetToDestroyProjectile)
         {
             Destroy(gameObject);
         }
@@ -22,11 +22,10 @@ public class SplitShot : MonoBehaviour
     }
 
 
-    public void InitializeSplitShot(Transform Player, float moveSpeed)
+   /* public void InitializeSplitShot(float moveSpeed)
     {
-        this.Player = Player;
         this.moveSpeed = moveSpeed;
 
-    }
+    }*/
 
 }
